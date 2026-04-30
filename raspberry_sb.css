@@ -1,0 +1,264 @@
+/* SilverBullet — Raspberry Theme
+   Light: fresh raspberry — pale rose-white bg, deep crimson text
+   Dark:  dark raspberry — deep midnight red-black bg, soft blush text
+*/
+
+/* ── Shared accent palette ── */
+html, html[data-theme="dark"] {
+  --berry-midnight:  #1a0810;
+  --berry-deep:      #2d0f1a;
+  --berry-dark:      #4a1428;
+  --berry-rich:      #7a1a3a;
+  --berry-mid:       #b02050;
+  --berry-bright:    #d84070;
+  --berry-light:     #f07098;
+  --berry-pale:      #ffc8d8;
+  --berry-mist:      #ffeef4;
+  --berry-frost:     #fff5f8;
+  --berry-bloom:     #c0406a;
+}
+
+/* ────────────────────────────────────────────────────────────
+   LIGHT THEME — fresh raspberry
+   Pale rose-white bg, deep crimson text (~11:1 contrast)
+──────────────────────────────────────────────────────────── */
+html {
+  --crust:    #f0c8d8;
+  --mantle:   #f8d8e4;
+  --base:     var(--berry-frost);   /* #fff5f8 */
+  --surface0: #f8d8e4;
+  --surface1: #f0c0d0;
+  --surface2: #e8a8c0;
+  --overlay0: #c87898;
+  --overlay1: #a85878;
+  --overlay2: #883858;
+  --subtext0: #782848;
+  --subtext1: #601830;
+  --text:     var(--berry-deep);    /* #2d0f1a */
+
+  --lavender: #9848c0;
+  --blue:     #3468c0;
+  --sapphire: #3888b8;
+  --sky:      #3898c8;
+  --teal:     #289888;
+  --green:    #488838;
+  --yellow:   #a88800;
+  --peach:    #c85018;
+  --maroon:   #982828;
+  --red:      #c01818;
+  --mauve:    #9838a8;
+  --pink:     #c83890;
+  --flamingo: #d03868;
+  --rosewater:#d04848;
+
+  --ui-accent-color: #c82050;
+}
+
+/* ────────────────────────────────────────────────────────────
+   DARK THEME — dark raspberry
+   Deep midnight red-black bg, soft blush text
+──────────────────────────────────────────────────────────── */
+html[data-theme="dark"] {
+  --crust:    #120508;
+  --mantle:   #1c0910;
+  --base:     #220c14;   /* deep midnight raspberry */
+  --surface0: #331018;
+  --surface1: #481520;
+  --surface2: #601a2a;
+  --overlay0: #983048;
+  --overlay1: #c04060;
+  --overlay2: #d86080;
+  --subtext0: #e890a8;
+  --subtext1: #f8b8cc;
+  --text:     var(--berry-pale);    /* #ffc8d8 — soft blush */
+
+  --lavender: #d898f8;
+  --blue:     #6898e8;
+  --sapphire: #58b0e0;
+  --sky:      #60c8f0;
+  --teal:     #40c0b0;
+  --green:    #78c848;
+  --yellow:   #e8c038;
+  --peach:    #e88848;
+  --maroon:   #d06848;
+  --red:      #f05868;
+  --mauve:    #d878f8;
+  --pink:     #f070b8;
+  --flamingo: #f87898;
+  --rosewater:#f89888;
+
+  --ui-accent-color: #e84870;
+}
+
+/* ────────────────────────────────────────────────────────────
+   SHARED SilverBullet UI VARIABLES
+──────────────────────────────────────────────────────────── */
+html, html[data-theme="dark"] {
+  --root-background-color: var(--base);
+  --root-color: var(--text);
+  --highlight-color: color-mix(in srgb, var(--yellow), transparent 75%);
+  --link-color: var(--blue);
+  --link-missing-color: var(--red);
+  --meta-color: inherit;
+  --meta-subtle-color: var(--subtext0);
+  --subtle-color: var(--subtext1);
+  --subtle-background-color: color-mix(in srgb, var(--surface1), transparent 75%);
+
+  /* Top bar */
+  --top-color: inherit;
+  --top-background-color: var(--crust);
+  --top-border-color: var(--surface0);
+  --top-sync-error-color: var(--red);
+  --top-sync-error-background-color: var(--crust);
+  --top-saved-color: var(--text);
+  --top-unsaved-color: var(--subtext0);
+  --top-loading-color: var(--overlay1);
+
+  /* Panels */
+  --panel-background-color: var(--base);
+  --panel-border-color: var(--base);
+  --bhs-background-color: var(--base);
+  --bhs-border-color: var(--mantle);
+
+  /* Modal */
+  --modal-color: inherit;
+  --modal-background-color: var(--base);
+  --modal-border-color: var(--mantle);
+  --modal-header-label-color: var(--ui-accent-color);
+  --modal-help-background-color: var(--mantle);
+  --modal-help-color: var(--subtext0);
+  --modal-selected-option-background-color: var(--ui-accent-color);
+  --modal-selected-option-color: var(--base);
+  --modal-hint-background-color: var(--ui-accent-color);
+  --modal-hint-color: var(--base);
+  --modal-description-color: inherit;
+
+  /* Notifications */
+  --notifications-background-color: inherit;
+  --notifications-border-color: var(--surface0);
+  --notification-info-background-color: color-mix(in srgb, var(--blue), #FFF 80%);
+  --notification-error-background-color: color-mix(in srgb, var(--red), #FFF 80%);
+
+  /* Action buttons */
+  --action-button-background-color: transparent;
+  --action-button-color: var(--text);
+  --action-button-hover-color: var(--ui-accent-color);
+  --action-button-active-color: var(--ui-accent-color);
+
+  /* Editor core */
+  --editor-caret-color: var(--ui-accent-color);
+  --editor-selection-background-color: color-mix(in srgb, var(--ui-accent-color), transparent 70%);
+  --editor-panels-bottom-color: var(--subtext0);
+  --editor-panels-bottom-background-color: var(--mantle);
+  --editor-panels-bottom-border-color: var(--mantle);
+  --editor-completion-detail-color: var(--subtext0);
+  --editor-completion-detail-selected-color: var(--base);
+
+  /* Editor content */
+  --editor-list-bullet-color: var(--ui-accent-color);
+  --editor-heading-color: var(--ui-accent-color);
+  --editor-heading-meta-color: var(--meta-subtle-color);
+  --editor-hashtag-background-color: var(--ui-accent-color);
+  --editor-hashtag-color: var(--base);
+  --editor-hashtag-border-color: var(--ui-accent-color);
+  --editor-ruler-color: var(--surface1);
+
+  /* Editor — links */
+  --editor-code-color: var(--text);
+  --editor-naked-url-color: var(--link-color);
+  --editor-link-color: var(--link-color);
+  --editor-link-url-color: var(--link-color);
+  --editor-wiki-link-page-color: var(--link-color);
+  --editor-wiki-link-page-background-color: transparent;
+  --editor-wiki-link-page-missing-color: var(--link-missing-color);
+  --editor-link-meta-color: var(--meta-subtle-color);
+  --editor-named-anchor-color: var(--meta-subtle-color);
+
+  /* Editor — command buttons */
+  --editor-command-button-color: inherit;
+  --editor-command-button-background-color: var(--mantle);
+  --editor-command-button-hover-background-color: inherit;
+  --editor-command-button-meta-color: var(--meta-subtle-color);
+  --editor-command-button-border-color: var(--crust);
+
+  /* Editor — meta */
+  --editor-line-meta-color: var(--meta-subtle-color);
+  --editor-meta-color: var(--meta-color);
+
+  /* Editor — tables */
+  --editor-table-head-background-color: var(--berry-rich);
+  --editor-table-head-color: var(--berry-frost);
+  --editor-table-even-background-color: var(--mantle);
+
+  /* Editor — blockquotes */
+  --editor-blockquote-background-color: var(--subtle-background-color);
+  --editor-blockquote-color: var(--subtle-color);
+  --editor-blockquote-border-color: var(--ui-accent-color);
+
+  /* Editor — code blocks */
+  --editor-code-background-color: var(--subtle-background-color);
+  --editor-struct-color: var(--red);
+  --editor-highlight-background-color: var(--highlight-color);
+
+  /* Editor — syntax highlighting */
+  --editor-code-comment-color: var(--overlay1);
+  --editor-code-variable-color: var(--blue);
+  --editor-code-typename-color: var(--yellow);
+  --editor-code-string-color: var(--green);
+  --editor-code-number-color: var(--peach);
+  --editor-code-operator-color: var(--teal);
+  --editor-code-info-color: var(--subtle-color);
+  --editor-code-atom-color: var(--mauve);
+
+  /* Editor — admonitions */
+  --editor-admonition-note-border-color: var(--blue);
+  --editor-admonition-note-background-color: color-mix(in srgb, var(--blue), transparent 90%);
+  --editor-admonition-warning-border-color: var(--peach);
+  --editor-admonition-warning-background-color: color-mix(in srgb, var(--peach), transparent 90%);
+
+  /* Editor — frontmatter */
+  --editor-frontmatter-background-color: var(--subtle-background-color);
+  --editor-frontmatter-color: var(--subtle-color);
+  --editor-frontmatter-marker-color: var(--maroon);
+
+  /* Editor — widgets & tasks */
+  --editor-widget-background-color: var(--base);
+  --editor-task-marker-color: var(--subtle-color);
+  --editor-task-state-color: var(--subtle-color);
+  --editor-directive-color: var(--text);
+  --editor-directive-background-color: var(--subtle-background-color);
+
+  --editor-width: 55em;
+}
+
+/* ── Chunky transparent block caret ── */
+#sb-main .cm-editor .cm-cursor,
+#sb-main .cm-editor .cm-dropCursor {
+  border-left: none !important;
+  background-color: color-mix(in srgb, var(--berry-bright), transparent 45%) !important;
+  width: 1.00ch !important;
+  border-radius: 3px !important;
+  margin-left: -1px;
+}
+
+/* ── Dark-specific overrides ── */
+html[data-theme="dark"] {
+  --notification-info-background-color: var(--blue);
+  --notification-error-background-color: var(--red);
+  --editor-completion-detail-selected-color: var(--text);
+}
+
+html[data-theme="dark"] .sb-notifications {
+  color: var(--base);
+}
+
+html[data-theme="dark"] #sb-main .cm-editor .sb-highlight {
+  color: var(--base);
+  background-color: color-mix(in srgb, var(--yellow), transparent 20%);
+  padding: 0px 5px;
+}
+
+#sb-main .cm-editor .cm-content {
+  font-size: 15px;
+  /*text-align: justify;*/
+}
